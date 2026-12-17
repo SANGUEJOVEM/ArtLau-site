@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ArtLauriano — Acesso vitalício a todas as aulas de Thiago Lauriano. Pagamento único, sem mensalidade.">
+  <title>ArtLauriano — Acesso Vitalício</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-white: #FFFFFF;
+      --text: #1A1A1A;
+      --text-muted: #555555;
+      --border: #E5E5E0;
+      --accent: #1F4E3D;
+      --accent-hover: #163d2e;
+      --focus: #1F4E3D;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.75rem, 3.5vw, 2.5rem); letter-spacing: -0.01em; }
+    h3 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    a:hover { color: var(--accent-hover); }
+    a:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 14px 28px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn--primary {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn--primary:hover { background-color: var(--accent-hover); }
+    .btn--primary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .btn--ghost {
+      background-color: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn--ghost:hover { background-color: var(--bg); border-color: var(--text); }
+    .btn--ghost:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+    .section { padding: 80px 0; }
+    @media (min-width: 768px) { .section { padding: 120px 0; } }
+
+    .divider {
+      height: 1px;
+      background-color: var(--border);
+      border: none;
+      margin: 0;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      font-family: 'Newsreader', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .logo:hover { color: var(--accent); }
+
+    .nav { display: none; gap: 32px; }
+    @media (min-width: 640px) { .nav { display: flex; } }
+
+    .nav__link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .nav__link:hover { color: var(--text); }
+
+    .header__cta { display: none; }
+    @media (min-width: 640px) { .header__cta { display: flex; } }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 64px;
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        min-height: calc(100svh - 72px);
+        display: flex;
+        align-items: center;
+        padding: 32px 0 48px;
+      }
+
+      .hero__grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 60px;
+        align-items: center;
+      }
+
+      .hero__image {
+        width: 100%;
+        height: min(620px, calc(100svh - 168px));
+        min-height: 420px;
+      }
+    }
+
+    .hero__content { text-align: left; }
+
+    .hero__badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero__title { margin-bottom: 20px; }
+
+    .hero__subtitle {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin-bottom: 32px;
+      line-height: 1.7;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero__trust {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .hero__trust strong { color: var(--text); }
+
+    .hero__image {
+      aspect-ratio: 4 / 5;
+      background-color: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .hero__image img { width: 100%; height: 100%; object-fit: cover; }
+    .hero__image--placeholder { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.875rem; }
+
+    .section__header { margin-bottom: 48px; text-align: left; }
+    .section__header p { color: var(--text-muted); margin-top: 8px; }
+
+    /* Offer / Oferta Vitalícia */
+    .offer { background-color: var(--bg); }
+
+    .offer__card {
+      background-color: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 48px;
+    }
+
+    @media (min-width: 640px) { .offer__card { padding: 64px; } }
+
+    .offer__title { margin-bottom: 16px; }
+
+    .offer__description {
+      color: var(--text-muted);
+      font-size: 1.125rem;
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+
+    .offer__features { list-style: none; display: grid; gap: 16px; margin-bottom: 40px; }
+    @media (min-width: 640px) { .offer__features { grid-template-columns: repeat(2, 1fr); } }
+
+    .offer__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px;
+      background-color: var(--bg);
+      border-radius: 6px;
+    }
+
+    .offer__feature-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .offer__feature-text { font-size: 0.9375rem; color: var(--text); line-height: 1.6; }
+    .offer__feature-text strong { color: var(--text); }
+
+    .offer__price {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .offer__amount {
+      font-family: 'Newsreader', serif;
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .offer__period { font-size: 1rem; color: var(--text-muted); }
+
+    .offer__cta { width: 100%; }
+    @media (min-width: 480px) { .offer__cta { width: auto; min-width: 280px; } }
+
+    .offer__note { margin-top: 16px; font-size: 0.875rem; color: var(--text-muted); text-align: center; }
+    @media (min-width: 480px) { .offer__note { text-align: left; } }
+
+    /* About / Sobre */
+    .about { background-color: var(--bg-white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+    @media (min-width: 900px) {
+      .about__grid {
+        display: grid;
+        grid-template-columns: 280px 1fr;
+        gap: 60px;
+        align-items: start;
+      }
+    }
+
+    .about__image {
+      aspect-ratio: 4 / 5;
+      background-color: var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    @media (min-width: 900px) { .about__image { margin-bottom: 0; position: sticky; top: 120px; } }
+
+    .about__image img { width: 100%; height: 100%; object-fit: cover; }
+    .about__image--placeholder { display: flex; align-items: center; justify-content: center; color: var(--text-muted); font-size: 0.875rem; }
+
+    .about__bio p { color: var(--text-muted); margin-bottom: 16px; line-height: 1.7; }
+    .about__bio p:last-child { margin-bottom: 0; }
+    .about__bio strong { color: var(--text); }
+
+    /* FAQ */
+    .faq { background-color: var(--bg); }
+
+    .faq__list { list-style: none; max-width: 720px; }
+
+    .faq__item { border-bottom: 1px solid var(--border); }
+    .faq__item:last-child { border-bottom: none; }
+
+    .faq__question {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 24px 0;
+      background: none;
+      border: none;
+      font-family: 'Newsreader', serif;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: color 0.15s ease;
+    }
+
+    .faq__question:hover { color: var(--accent); }
+    .faq__question:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+
+    .faq__icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      transition: transform 0.2s ease;
+    }
+
+    .faq__item[open] .faq__icon { transform: rotate(180deg); }
+
+    .faq__answer {
+      display: none;
+      padding-bottom: 24px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      animation: slideDown 0.2s ease;
+    }
+
+    .faq__item[open] .faq__answer { display: block; }
+    .faq__item[open] .faq__icon { transform: rotate(180deg); }
+
+    .faq__answer p { margin-bottom: 12px; }
+    .faq__answer p:last-child { margin-bottom: 0; }
+
+    /* Footer */
+    .footer {
+      background-color: var(--bg-white);
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+
+    .footer__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      text-align: left;
+    }
+
+    @media (min-width: 640px) {
+      .footer__inner {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    .footer__brand .logo { display: inline-block; margin-bottom: 8px; }
+    .footer__brand p { font-size: 0.875rem; color: var(--text-muted); }
+
+    .footer__links { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+    .footer__link { font-size: 0.875rem; color: var(--text-muted); }
+    .footer__link:hover { color: var(--accent); }
+
+    .footer__contact { font-size: 0.875rem; color: var(--text-muted); }
+    .footer__contact a { color: var(--text-muted); }
+    .footer__contact a:hover { color: var(--accent); }
+
+    .footer__copyright { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="#" class="logo" aria-label="ArtLauriano - Página inicial">ArtLauriano</a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#sobre" class="nav__link">Sobre</a>
+        <a href="#oferta" class="nav__link">Oferta</a>
+        <a href="#faq" class="nav__link">Dúvidas</a>
+      </nav>
+
+      <a href="#oferta" class="btn btn--primary header__cta">Acessar o curso</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__content">
+            <h1 id="hero-title" class="hero__title">Todas as aulas do Thiago Lauriano. Um único pagamento. Para sempre.</h1>
+            <p class="hero__subtitle">Acesso completo a todo o acervo atual e futuros lançamentos da ArtLauriano. Sem mensalidade, sem renovação automática, sem surpresas.</p>
+            <div class="hero__actions">
+              <a href="#oferta" class="btn btn--primary">Garantir meu acesso vitalício</a>
+            </div>
+          </div>
+
+          <div class="hero__image" aria-hidden="true">
+            <div class="hero__image--placeholder">Foto do Thiago Lauriano (4:5)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="oferta" class="offer section" aria-labelledby="offer-title">
+      <div class="container">
+        <div class="offer__card">
+          <header class="section__header">
+            <h2 id="offer-title" class="offer__title">Oferta Vitalícia</h2>
+            <p class="offer__description">Pague uma vez. Acesse tudo. Para sempre. Inclui todos os lançamentos futuros da ArtLauriano sem custo adicional.</p>
+          </header>
+
+          <ul class="offer__features">
+            <li class="offer__feature">
+              <svg class="offer__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="offer__feature-text"><strong>Acesso imediato</strong> a todas as aulas atuais assim que o pagamento for confirmado.</span>
+            </li>
+            <li class="offer__feature">
+              <svg class="offer__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="offer__feature-text"><strong>Novas aulas inclusas</strong> — todo lançamento futuro da ArtLauriano entra automaticamente na sua conta.</span>
+            </li>
+            <li class="offer__feature">
+              <svg class="offer__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="offer__feature-text"><strong>Sem mensalidade</strong> — paga uma vez, nunca mais cobramos nada. Não há renovação automática.</span>
+            </li>
+            <li class="offer__feature">
+              <svg class="offer__feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+              <span class="offer__feature-text"><strong>Garantia de 7 dias</strong> — se não for para você, devolvemos 100% do valor. Sem perguntas.</span>
+            </li>
+          </ul>
+
+          <div class="offer__price">
+            <span class="offer__amount">R$ 30</span>
+            <span class="offer__period">pagamento único</span>
+          </div>
+
+          <a href="#checkout" class="btn btn--primary offer__cta">Quero acesso vitalício agora</a>
+          <p class="offer__note">Acesso liberado em segundos após a aprovação do pagamento.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sobre" class="about section" aria-labelledby="about-title">
+      <div class="container">
+        <div class="about__grid">
+          <div class="about__image" aria-hidden="true">
+            <div class="about__image--placeholder">Foto do Thiago Lauriano (4:5)</div>
+          </div>
+
+          <div class="about__bio">
+            <header class="section__header">
+              <h2 id="about-title" class="section__title">Thiago Lauriano</h2>
+              <p>Usa seu tempo livre para ensinar as pessoas a desenhar.</p>
+            </header>
+
+            <div class="about__text">
+              <p>Thiago Lauriano usa seu tempo livre para ensinar desenho a pessoas que querem aprender com uma abordagem clara e prática.</p>
+              <p>Seu objetivo é mostrar que desenhar pode ser aprendido com atenção, prática e repetição — sem transformar técnica ou talento em um requisito impossível.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="faq section" aria-labelledby="faq-title">
+      <div class="container">
+        <header class="section__header">
+          <h2 id="faq-title" class="section__title">Perguntas Frequentes</h2>
+        </header>
+
+        <ul class="faq__list">
+          <li class="faq__item" open>
+            <button class="faq__question" aria-expanded="true">
+              <span>Como funciona o acesso vitalício exatamente?</span>
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq__answer">
+              <p>Você paga uma única vez (R$ 30) e recebe login imediato na plataforma. Esse acesso não expira. Todas as aulas que já existem e todas que forem lançadas no futuro pela ArtLauriano ficam disponíveis sem custo adicional. Não há mensalidade, não há renovação, não há surpresa.</p>
+            </div>
+          </li>
+
+          <li class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>E se eu não gostar? Tem garantia?</span>
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq__answer">
+              <p>Sim. Você tem 7 dias corridos a partir da compra para testar tudo. Se não for para você, basta pedir reembolso pelo e-mail de suporte e devolvemos 100% do valor. Sem burocracia, sem perguntas constrangedoras.</p>
+            </div>
+          </li>
+
+          <li class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>As aulas têm legenda ou material de apoio?</span>
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq__answer">
+              <p>Todas as aulas têm legendas em português. Cada módulo inclui PDF com resumo teórico, exercícios propostos e referências visuais. O material pode ser baixado para consulta offline.</p>
+            </div>
+          </li>
+
+          <li class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Preciso de material caro para acompanhar?</span>
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq__answer">
+              <p>Não. O curso ensina fundamentos que funcionam com qualquer material. Thiago demonstra com tintas profissionais, mas os exercícios são feitos com lápis, gouache, acrílico ou o que você tiver à mão. O foco é o olhar e a decisão, não a marca do pincel.</p>
+            </div>
+          </li>
+
+          <li class="faq__item">
+            <button class="faq__question" aria-expanded="false">
+              <span>Como recebo as novas aulas quando saírem?</span>
+              <svg class="faq__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="faq__answer">
+              <p>Elas aparecem automaticamente na sua área de aluno. Você também recebe um e-mail avisando do lançamento. Não precisa fazer nada — o acesso já está garantido pelo pagamento único que você fez.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="#" class="logo">ArtLauriano</a>
+          <p>Acesso vitalício às aulas de Thiago Lauriano. Pagamento único, para sempre.</p>
+        </div>
+
+        <nav class="footer__links" aria-label="Links do rodapé">
+          <a href="#sobre" class="footer__link">Sobre</a>
+          <a href="#oferta" class="footer__link">Oferta Vitalícia</a>
+          <a href="#" class="footer__link">Termos de Uso</a>
+          <a href="#" class="footer__link">Política de Privacidade</a>
+        </nav>
+
+        <address class="footer__contact">
+          <p>Contato: <a href="mailto:contato@artlauriano.com">contato@artlauriano.com</a></p>
+          <p>Belo Horizonte, MG — Brasil</p>
+        </address>
+      </div>
+
+      <hr class="divider" style="margin: 32px 0 16px;">
+
+      <p class="footer__copyright">© 2025 ArtLauriano. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function() {
+      'use strict';
+
+      function initAccordion(listSelector, triggerSelector) {
+        const lists = document.querySelectorAll(listSelector);
+        lists.forEach(list => {
+          const triggers = list.querySelectorAll(triggerSelector);
+          triggers.forEach(trigger => {
+            trigger.addEventListener('click', function(e) {
+              e.preventDefault();
+              const item = this.closest('.faq__item');
+              const isOpen = item.hasAttribute('open');
+
+              if (isOpen) {
+                item.removeAttribute('open');
+                this.setAttribute('aria-expanded', 'false');
+              } else {
+                item.setAttribute('open', '');
+                this.setAttribute('aria-expanded', 'true');
+              }
+            });
+
+            trigger.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                this.click();
+              }
+            });
+          });
+        });
+      }
+
+      function initSmoothScroll() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function(e) {
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            const target = document.querySelector(targetId);
+            if (target) {
+              e.preventDefault();
+              target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              target.focus({ preventScroll: true });
+            }
+          });
+        });
+      }
+
+      function initHeaderScroll() {
+        const header = document.querySelector('.header');
+        let lastScroll = 0;
+        window.addEventListener('scroll', function() {
+          const currentScroll = window.pageYOffset;
+          if (currentScroll > 100) {
+            header.style.boxShadow = currentScroll > lastScroll ? 'none' : '0 1px 3px rgba(0,0,0,0.05)';
+          } else {
+            header.style.boxShadow = 'none';
+          }
+          lastScroll = currentScroll;
+        }, { passive: true });
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        initAccordion('.faq__list', '.faq__question');
+        initSmoothScroll();
+        initHeaderScroll();
+      });
+    })();
+  </script>
+</body>
+</html>
