@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Termos de Uso — ArtLauriano">
+  <title>Termos de Uso — ArtLauriano</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-white: #FFFFFF;
+      --text: #1A1A1A;
+      --text-muted: #555555;
+      --border: #E5E5E0;
+      --accent: #1F4E3D;
+      --accent-hover: #163d2e;
+      --focus: #1F4E3D;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Newsreader', serif;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); letter-spacing: -0.02em; margin-bottom: 1rem; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2rem); letter-spacing: -0.01em; margin: 2.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    h3 { font-size: 1.125rem; margin: 1.5rem 0 0.5rem; }
+
+    p { margin-bottom: 1rem; color: var(--text); }
+    ul { margin: 1rem 0 1rem 1.5rem; }
+    li { margin-bottom: 0.5rem; color: var(--text); }
+    strong { color: var(--text); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+
+    .container { width: 100%; max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    .header {
+      position: sticky; top: 0; z-index: 100;
+      background-color: var(--bg); border-bottom: 1px solid var(--border);
+    }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: 'Newsreader', serif; font-size: 1.25rem; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.01em; }
+    .logo:hover { color: var(--accent); }
+
+    main { padding: 60px 0 100px; }
+    .page-header { margin-bottom: 48px; }
+    .page-header p { color: var(--text-muted); font-size: 1.125rem; }
+
+    .meta { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 32px; }
+
+    .footer {
+      background-color: var(--bg-white); border-top: 1px solid var(--border); padding: 48px 0;
+    }
+    .footer__inner { display: flex; flex-direction: column; gap: 16px; text-align: left; }
+    @media (min-width: 640px) { .footer__inner { flex-direction: row; justify-content: space-between; align-items: center; } }
+    .footer__brand .logo { display: inline-block; margin-bottom: 8px; }
+    .footer__brand p { font-size: 0.875rem; color: var(--text-muted); }
+    .footer__links { display: flex; flex-wrap: wrap; gap: 16px 24px; }
+    .footer__link { font-size: 0.875rem; color: var(--text-muted); }
+    .footer__link:hover { color: var(--accent); }
+    .footer__contact { font-size: 0.875rem; color: var(--text-muted); }
+    .footer__contact a { color: var(--text-muted); }
+    .footer__contact a:hover { color: var(--accent); }
+    .footer__copyright { font-size: 0.75rem; color: var(--text-muted); margin-top: 32px; }
+    .divider { height: 1px; background-color: var(--border); border: none; margin: 32px 0 16px; }
+
+    .back-link { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 32px; font-size: 0.9375rem; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="ArtLauriano - Página inicial">ArtLauriano</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <a href="index.html" class="back-link">← Voltar para a página inicial</a>
+
+      <header class="page-header">
+        <h1>Termos de Uso</h1>
+        <p>Regras para uso da plataforma e do acesso vitalício ArtLauriano.</p>
+      </header>
+
+      <p class="meta">Última atualização: <span id="data-atualizacao"></span></p>
+
+      <section>
+        <h2>1. Aceitação</h2>
+        <p>Ao comprar o acesso vitalício ou criar conta no ArtLauriano, você concorda com estes Termos. Se não concorda, não use a plataforma.</p>
+      </section>
+
+      <section>
+        <h2>2. O Que É o ArtLauriano</h2>
+        <p>Plataforma de cursos de desenho ministrados por Thiago Lauriano. O modelo é <strong>acesso vitalício por pagamento único</strong>: paga uma vez, acessa todo o acervo atual e futuros lançamentos sem custo adicional, sem mensalidade, sem renovação automática.</p>
+      </section>
+
+      <section>
+        <h2>3. Sua Conta</h2>
+        <ul>
+          <li>Você é responsável por manter suas credenciais seguras</li>
+          <li>Não compartilhe seu login — o acesso é <strong>pessoal e intransferível</strong></li>
+          <li>Uma conta = uma pessoa. Uso simultâneo em múltiplos dispositivos pode indicar compartilhamento</li>
+          <li>Notifique-nos imediatamente se suspeitar de acesso não autorizado</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>4. Pagamento e Liberação</h2>
+        <ul>
+          <li>Pagamento único processado por gateway terceirizado (Stripe, Hotmart, etc.)</li>
+          <li>Acesso liberado automaticamente após confirmação do pagamento</li>
+          <li>Nota fiscal emitida em nome do comprador</li>
+          <li>Preço pode mudar para novos clientes; seu acesso já garantido não é afetado</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Garantia de 7 Dias</h2>
+        <ul>
+          <li>Direito de arrependimento (Art. 49 CDC): 7 dias corridos após a compra</li>
+          <li>Reembolso integral, sem justificativa, basta solicitar por e-mail</li>
+          <li>Ao pedir reembolso, o acesso é revogado imediatamente</li>
+          <li>Processamento do estorno depende do gateway/banco (até 2 faturas no cartão)</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Conteúdo e Propriedade Intelectual</h2>
+        <ul>
+          <li>Todos os vídeos, PDFs, materiais e marca ArtLauriano são propriedade exclusiva de Thiago Lauriano / ArtLauriano</li>
+          <li>Seu acesso vitalício concede <strong>licença de uso pessoal, não exclusiva, intransferível</strong></li>
+          <li>Proibido: baixar para redistribuir, gravar tela, compartilhar login, revender, usar trechos comercialmente</li>
+          <li>Violação resulta em cancelamento do acesso sem reembolso</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Futuro da Plataforma</h2>
+        <ul>
+          <li>Novos cursos lançados pelo ArtLauriano entram no seu acesso sem custo extra</li>
+          <li>Nos reservamos o direito de descontinuar a plataforma (neste caso, daremos aviso prévio de 12 meses e opção de download dos materiais)</li>
+          <li>Mudanças na plataforma (layout, player, hospedagem) não afetam seu direito de acesso</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. Conduta do Usuário</h2>
+        <p>Não é permitido:</p>
+        <ul>
+          <li>Compartilhar credenciais ou conteúdos</li>
+          <li>Tentar burlar controles de acesso (scripts, bots, VPNs para múltiplos IPs simultâneos)</li>
+          <li>Usar a plataforma para fins ilegais ou ofensivos</li>
+          <li>Assediar outros alunos ou a equipe</li>
+        </ul>
+        <p>Violações podem levar a suspensão ou cancelamento do acesso, sem reembolso proporcional.</p>
+      </section>
+
+      <section>
+        <h2>9. Isenção de Responsabilidade</h2>
+        <ul>
+          <li>O conteúdo é educacional; resultados dependem de prática individual</li>
+          <li>Não garantimos renda, emprego ou nível artístico específico</li>
+          <li>Plataforma fornecida "como está" — pode haver indisponibilidade temporária por manutenção</li>
+          <li>Não nos responsabilizamos por danos indiretos, lucros cessantes ou falhas de internet do usuário</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>10. Cancelamento por Nossa Iniciativa</h2>
+        <p>Podemos cancelar seu acesso se:</p>
+        <ul>
+          <li>Compartilhamento de conta comprovado</li>
+          <li>Chargeback fraudulento (contestar pagamento legítimo)</li>
+          <li>Violação grave destes Termos ou de propriedade intelectual</li>
+        </ul>
+        <p>Em caso de cancelamento por nossa iniciativa (exceto fraude), reembolsamos valor proporcional ao tempo restante estimado.</p>
+      </section>
+
+      <section>
+        <h2>11. Legislação e Foro</h2>
+        <p>Regidos pela lei brasileira (LGPD, CDC, Código Civil). Foro da comarca de <strong>Bebedouro, SP</strong> para dirimir controvérsias, renunciando a qualquer outro.</p>
+      </section>
+
+      <section>
+        <h2>12. Alterações nos Termos</h2>
+        <p>Atualizações publicadas nesta página com nova data. Alterações materiais serão comunicadas por e-mail. Continuar usando a plataforma após alteração = aceitação.</p>
+      </section>
+
+      <section>
+        <h2>13. Contato</h2>
+        <p>Dúvidas sobre estes Termos: <a href="mailto:contato@artlauriano.com">contato@artlauriano.com</a>.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__inner">
+        <div class="footer__brand">
+          <a href="index.html" class="logo">ArtLauriano</a>
+          <p>Acesso vitalício às aulas de Thiago Lauriano. Pagamento único, para sempre.</p>
+        </div>
+
+        <nav class="footer__links" aria-label="Links do rodapé">
+          <a href="index.html#sobre" class="footer__link">Sobre</a>
+          <a href="index.html#oferta" class="footer__link">Oferta Vitalícia</a>
+          <a href="termos.html" class="footer__link" aria-current="page">Termos de Uso</a>
+          <a href="privacidade.html" class="footer__link">Política de Privacidade</a>
+        </nav>
+
+        <address class="footer__contact">
+          <p>Contato: <a href="mailto:contato@artlauriano.com">contato@artlauriano.com</a></p>
+          <p>Bebedouro, SP — Brasil</p>
+        </address>
+      </div>
+
+      <hr class="divider">
+
+      <p class="footer__copyright">© <span id="ano"></span> ArtLauriano. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+    document.getElementById('data-atualizacao').textContent = new Date().toLocaleDateString('pt-BR');
+  </script>
+</body>
+</html>
