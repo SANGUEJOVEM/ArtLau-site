@@ -18,6 +18,25 @@
       --accent: #1F4E3D;
       --accent-hover: #163d2e;
       --focus: #1F4E3D;
+      --header-bg: var(--bg);
+      --card-bg: var(--bg-white);
+      --input-bg: var(--bg);
+      --input-border: var(--border);
+    }
+
+    [data-theme="dark"] {
+      --bg: #1A1A1A;
+      --bg-white: #242424;
+      --text: #FAF9F6;
+      --text-muted: #A0A0A0;
+      --border: #333333;
+      --accent: #4A9E6E;
+      --accent-hover: #5ABF7F;
+      --focus: #4A9E6E;
+      --header-bg: #1A1A1A;
+      --card-bg: #242424;
+      --input-bg: #242424;
+      --input-border: #333333;
     }
 
     *, *::before, *::after {
@@ -123,7 +142,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background-color: var(--bg);
+      background-color: var(--header-bg);
       border-bottom: 1px solid var(--border);
     }
 
@@ -131,6 +150,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
       height: 72px;
     }
 
@@ -158,8 +178,129 @@
 
     .nav__link:hover { color: var(--text); }
 
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
     .header__cta { display: none; }
     @media (min-width: 640px) { .header__cta { display: flex; } }
+
+    /* Theme toggle */
+    .theme-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--input-bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--text);
+      background-color: var(--bg);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .theme-toggle svg { width: 20px; height: 20px; }
+
+    .theme-toggle__sun { display: none; }
+    .theme-toggle__moon { display: block; }
+
+    [data-theme="dark"] .theme-toggle__sun { display: block; }
+    [data-theme="dark"] .theme-toggle__moon { display: none; }
+
+    /* Language selector */
+    .lang-selector {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .lang-selector__btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--input-bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .lang-selector__btn:hover {
+      border-color: var(--text);
+      background-color: var(--bg);
+    }
+
+    .lang-selector__btn:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .lang-selector__btn svg { width: 16px; height: 16px; transition: transform 0.15s ease; }
+
+    .lang-selector[open] .lang-selector__btn svg { transform: rotate(180deg); }
+
+    .lang-selector__menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 140px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--card-bg);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity 0.15s ease, visibility 0.15s ease, transform 0.15s ease;
+      z-index: 100;
+    }
+
+    .lang-selector[open] .lang-selector__menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .lang-selector__option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 10px 12px;
+      border: none;
+      border-radius: 4px;
+      background: none;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .lang-selector__option:hover { background-color: var(--input-bg); }
+    .lang-selector__option:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+    .lang-selector__option[data-current="true"] { color: var(--accent); font-weight: 600; }
 
     /* Hero */
     .hero {
@@ -441,7 +582,27 @@
         <a href="#faq" class="nav__link">Dúvidas</a>
       </nav>
 
-      <a href="#oferta" class="btn btn--primary header__cta">Acessar o curso</a>
+      <div class="header__actions">
+        <div class="lang-selector" role="combobox" aria-label="Selecionar idioma" aria-expanded="false">
+          <button class="lang-selector__btn" aria-haspopup="listbox" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12a9 9 0 01-9 9M9 21a9 9 0 000-18M15 3a6 6 0 100 12"/></svg>
+            <span class="lang-selector__current">PT</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="lang-selector__menu" role="listbox">
+            <button class="lang-selector__option" data-lang="pt-BR" data-current="true" role="option">Português (BR)</button>
+            <button class="lang-selector__option" data-lang="en-US" role="option">English (US)</button>
+            <button class="lang-selector__option" data-lang="es-ES" role="option">Español (ES)</button>
+          </div>
+        </div>
+
+        <button class="theme-toggle" aria-label="Alternar tema escuro/claro" type="button">
+          <svg class="theme-toggle__moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="theme-toggle__sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+
+        <a href="#oferta" class="btn btn--primary header__cta">Acessar o curso</a>
+      </div>
     </div>
   </header>
 
@@ -674,10 +835,83 @@
         }, { passive: true });
       }
 
+      function initThemeToggle() {
+        const toggle = document.querySelector('.theme-toggle');
+        const html = document.documentElement;
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        html.setAttribute('data-theme', savedTheme);
+
+        toggle.addEventListener('click', () => {
+          const current = html.getAttribute('data-theme');
+          const next = current === 'dark' ? 'light' : 'dark';
+          html.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+        });
+      }
+
+      function initLangSelector() {
+        const selector = document.querySelector('.lang-selector');
+        const btn = selector.querySelector('.lang-selector__btn');
+        const currentSpan = btn.querySelector('.lang-selector__current');
+        const options = selector.querySelectorAll('.lang-selector__option');
+
+        const labels = {
+          'pt-BR': 'PT',
+          'en-US': 'EN',
+          'es-ES': 'ES'
+        };
+
+        const savedLang = localStorage.getItem('lang') || 'pt-BR';
+        currentSpan.textContent = labels[savedLang];
+        selector.querySelector(`[data-lang="${savedLang}"]`).dataset.current = 'true';
+
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const isOpen = selector.hasAttribute('open');
+          if (isOpen) {
+            selector.removeAttribute('open');
+            btn.setAttribute('aria-expanded', 'false');
+          } else {
+            selector.setAttribute('open', '');
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        });
+
+        options.forEach(opt => {
+          opt.addEventListener('click', () => {
+            const lang = opt.dataset.lang;
+            currentSpan.textContent = labels[lang];
+            localStorage.setItem('lang', lang);
+            options.forEach(o => o.dataset.current = 'false');
+            opt.dataset.current = 'true';
+            selector.removeAttribute('open');
+            btn.setAttribute('aria-expanded', 'false');
+            // Aqui você pode adicionar lógica de tradução real (i18n)
+            console.log('Idioma selecionado:', lang);
+          });
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!selector.contains(e.target)) {
+            selector.removeAttribute('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            selector.removeAttribute('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
       document.addEventListener('DOMContentLoaded', function() {
         initAccordion('.faq__list', '.faq__question');
         initSmoothScroll();
         initHeaderScroll();
+        initThemeToggle();
+        initLangSelector();
       });
     })();
   </script>
